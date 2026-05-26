@@ -1,0 +1,116 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About | Smriti Chhattani" description="About Smriti Chhattani — product & strategy professional building things with AI">
+	<div class="stack gap-20">
+		<main class="wrapper about">
+			<Hero
+				title="About"
+				tagline="Thanks for stopping by. Here's a bit about who I am."
+			/>
+
+			<section>
+				<h2 class="section-title">Background</h2>
+				<div class="content">
+					<p>
+						I'm currently on a planned career break — and rather than switching off, I've been using it to build things. This site is where I share what I make, mostly using AI.
+					</p>
+					<p>
+						Before this, I spent two years at Accenture Strategy & Consulting as an Associate Consultant. My biggest project was a $400M regulatory remediation programme for a large UK investment bank — I ran governance across five workstreams and 100+ stakeholders, wrote PRDs translating regulatory mandates into tech specs, owned the product roadmap for a reporting platform, and designed a change management system from scratch. It was intense, fast-moving, and taught me a lot about what it means to actually ship something in a complex environment.
+					</p>
+					<p>
+						Outside of that, I worked on talent strategy for a leading Japanese bank — benchmarking global wealth management firms, defining frameworks for upskilling programmes, and helping operationalise training at scale.
+					</p>
+					<p>
+						Earlier in my career, I got to do some interesting research. I was selected for the MITACS Globalink Research Fellowship at the University of Calgary, where I worked on transportation equity and spatial data analysis across Alberta. I also received the SURGE Research Grant at IIT Kanpur (awarded to the top 2% of applicants), where I worked on visualising LSTM neural networks for traffic state prediction.
+					</p>
+					<p>
+						When I'm not building, I read — a lot. I managed the Book Club at IIT Kanpur, overseeing circulation of 2,000+ books. Tracking what I've read and what I want to read next is an ongoing obsession, which is part of why Reading Companion was the first thing I built.
+					</p>
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Education</h2>
+				<div class="content">
+					<p>
+						B.Tech in Civil Engineering, Indian Institute of Technology Kanpur (IIT Kanpur) — GPA 8.2/10.0. IIT Kanpur is one of India's premier engineering institutions, with acceptance rates in the single digits.
+					</p>
+					<p>
+						Engineering taught me to think in systems and constraints. I ended up in product and strategy — turns out those skills travel.
+					</p>
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Currently</h2>
+				<div class="content">
+					<p>
+						On a career break (Oct 2024 – Mar 2026), building AI-powered products, exploring what's possible, and figuring out what to do next. If you want to talk product, strategy, or just compare reading lists — <a href="mailto:smriti.chhattani@gmail.com">say hi</a>.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	img {
+		margin-top: 1.5rem;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.content :global(a) {
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.content :global(a:hover),
+	.content :global(a:focus) {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 50em) {
+		.about {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.about > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+	}
+</style>
